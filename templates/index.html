@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>최단 경로 탐색 과제</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- 헤더 -->
+    <header>
+        <h1>최단 경로 탐색 과제</h1>
+        <p>다익스트라 알고리즘을 이용한 최단 경로 탐색</p>
+    </header>
+
+
+    <!-- 행렬 설정 -->
+    <section class="settings-panel">
+
+        <h2>행렬 설정</h2>
+
+        <div class="input-group">
+
+            <label for="rows">행</label>
+            <input type="number" id="rows" value="5" min="2" max="10">
+
+            <label for="cols">열</label>
+            <input type="number" id="cols" value="5" min="2" max="10">
+
+            <label for="minValue">최솟값</label>
+            <input type="number" id="minValue" value="1" min="1">
+
+            <label for="maxValue">최댓값</label>
+            <input type="number" id="maxValue" value="9" min="1">
+
+            <button id="generateBtn">행렬 생성</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- 행렬 시각화 -->
+    <section class="visualization-panel">
+
+        <div class="workspace-layout">
+
+            <!-- 왼쪽: 기존 경로 탐색 -->
+            <div class="visual-column">
+
+                <h2>경로 탐색</h2>
+
+                <div id="gridContainer"></div>
+
+        <!-- 범례 -->
+        <div class="legend">
+
+            <div class="legend-item">
+                <span class="legend-color start-color"></span>
+                택배
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color end-color"></span>
+                수취인
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color visited-color"></span>
+                탐색 완료
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color path-color"></span>
+                최단 경로
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color current-color"></span>
+                현재 위치
+            </div>
+
+        </div>
+
+
+        <!-- 알고리즘 실행 -->
+        <div class="algorithm-controls">
+
+            <button id="solveBtn">
+                최단 경로 분석
+            </button>
+
+        </div>
+
+
+        <!-- 애니메이션 제어 -->
+        <div class="animation-controls">
+
+            <div class="animation-buttons">
+
+                <button id="playBtn">▶ 재생</button>
+                <button id="pauseBtn">Ⅱ 일시정지</button>
+                <button id="resetBtn">↺ 초기화</button>
+
+            </div>
+
+            <div class="speed-control">
+
+                <label for="speedRange">탐색 속도</label>
+
+                <input
+                    type="range"
+                    id="speedRange"
+                    min="1"
+                    max="10"
+                    value="5"
+                >
+
+                <span id="speedValue">5</span>
+
+            </div>
+
+            <div class="progress-info">
+                <span id="stepInfo">탐색 대기 중</span>
+            </div>
+
+        </div>
+
+
+        <!-- 분석 결과 -->
+        <div id="resultContainer">
+
+            <p>행렬을 생성한 뒤 최단 경로 분석을 실행해 주세요.</p>
+
+        </div>
+                </div>
+
+        <!-- 오른쪽: Python 코드 창 -->
+        <div class="code-panel">
+
+            <div class="code-header">
+                <div class="code-title">
+                    <span class="code-dot red"></span>
+                    <span class="code-dot yellow"></span>
+                    <span class="code-dot green"></span>
+                    <span>algorithms.py</span>
+                </div>
+
+                <span id="codeStatus">대기 중</span>
+            </div>
+
+            <div class="code-description">
+                다익스트라 알고리즘 실행 과정
+            </div>
+
+            <pre class="code-content"><code id="pythonCode"><span class="code-line" data-line="1"><span class="line-number">01</span> import heapq</span>
+<span class="code-line" data-line="2"><span class="line-number">02</span> </span>
+<span class="code-line" data-line="3"><span class="line-number">03</span> def dijkstra(grid):</span>
+<span class="code-line" data-line="4"><span class="line-number">04</span>     N = len(grid)</span>
+<span class="code-line" data-line="5"><span class="line-number">05</span>     M = len(grid[0])</span>
+<span class="code-line" data-line="6"><span class="line-number">06</span> </span>
+<span class="code-line" data-line="7"><span class="line-number">07</span>     distances = {}</span>
+<span class="code-line" data-line="8"><span class="line-number">08</span>     previous = {}</span>
+<span class="code-line" data-line="9"><span class="line-number">09</span>     visited = []</span>
+<span class="code-line" data-line="10"><span class="line-number">10</span>     pq = []</span>
+<span class="code-line" data-line="11"><span class="line-number">11</span> </span>
+<span class="code-line" data-line="12"><span class="line-number">12</span>     distances[start] = grid[0][0]</span>
+<span class="code-line" data-line="13"><span class="line-number">13</span>     heapq.heappush(pq, (grid[0][0], start))</span>
+<span class="code-line" data-line="14"><span class="line-number">14</span> </span>
+<span class="code-line" data-line="15"><span class="line-number">15</span>     while pq:</span>
+<span class="code-line" data-line="16"><span class="line-number">16</span>         current_cost, current = heapq.heappop(pq)</span>
+<span class="code-line" data-line="17"><span class="line-number">17</span> </span>
+<span class="code-line" data-line="18"><span class="line-number">18</span>         if current in visited:</span>
+<span class="code-line" data-line="19"><span class="line-number">19</span>             continue</span>
+<span class="code-line" data-line="20"><span class="line-number">20</span> </span>
+<span class="code-line" data-line="21"><span class="line-number">21</span>         visited.append(current)</span>
+<span class="code-line" data-line="22"><span class="line-number">22</span> </span>
+<span class="code-line" data-line="23"><span class="line-number">23</span>         if current == end:</span>
+<span class="code-line" data-line="24"><span class="line-number">24</span>             break</span>
+<span class="code-line" data-line="25"><span class="line-number">25</span> </span>
+<span class="code-line" data-line="26"><span class="line-number">26</span>         for neighbor in neighbors:</span>
+<span class="code-line" data-line="27"><span class="line-number">27</span>             new_cost = current_cost + grid[nr][nc]</span>
+<span class="code-line" data-line="28"><span class="line-number">28</span> </span>
+<span class="code-line" data-line="29"><span class="line-number">29</span>             if new_cost &lt; distances[neighbor]:</span>
+<span class="code-line" data-line="30"><span class="line-number">30</span>                 distances[neighbor] = new_cost</span>
+<span class="code-line" data-line="31"><span class="line-number">31</span>                 previous[neighbor] = current</span>
+<span class="code-line" data-line="32"><span class="line-number">32</span>                 heapq.heappush(pq, (new_cost, neighbor))</span>
+<span class="code-line" data-line="33"><span class="line-number">33</span> </span>
+<span class="code-line" data-line="34"><span class="line-number">34</span>     return distances, previous</span></code></pre>
+
+            <div class="code-footer">
+                <span id="codeStep">실행 단계: 대기 중</span>
+                <span>Python</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+    </section>
+    <section class="workflow-section">
+    <h2>과정</h2>
+    <p class="workflow-description">
+        사용자가 경로 분석을 실행하면 다음 과정을 거쳐 최단 경로를 계산합니다.
+    </p>
+
+    <div class="workflow">
+        <div class="workflow-card workflow-blue">
+            <span class="workflow-number">STEP 01</span>
+            <h3>사용자 화면</h3>
+            <p>index.html</p>
+            <small>격자 생성 및 경로 분석 요청</small>
+        </div>
+
+        <div class="workflow-arrow">↓</div>
+
+        <div class="workflow-card workflow-green">
+            <span class="workflow-number">STEP 02</span>
+            <h3>JavaScript</h3>
+            <p>script.js</p>
+            <small>격자 데이터를 Python 서버로 전달</small>
+        </div>
+
+        <div class="workflow-arrow">↓</div>
+
+        <div class="workflow-card workflow-orange">
+            <span class="workflow-number">STEP 03</span>
+            <h3>FastAPI 서버</h3>
+            <p>main.py</p>
+            <small>요청을 받아 다익스트라 함수 호출</small>
+        </div>
+
+        <div class="workflow-arrow">↓</div>
+
+        <div class="workflow-card workflow-purple">
+            <span class="workflow-number">STEP 04</span>
+            <h3>알고리즘 실행</h3>
+            <p>algorithms.py</p>
+            <small>최소 비용 경로 계산 및 결과 반환</small>
+        </div>
+
+        <div class="workflow-arrow">↓</div>
+
+        <div class="workflow-card workflow-blue">
+            <span class="workflow-number">STEP 05</span>
+            <h3>결과 시각화</h3>
+            <p>script.js</p>
+            <small>분석 결과 출력 및 경로 애니메이션</small>
+        </div>
+    </div>
+</section>
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

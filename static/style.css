@@ -1,0 +1,777 @@
+
+/* =====================================
+   기본 설정
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Malgun Gothic', sans-serif;
+    background-color: #151922;
+    color: #e5e7eb;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* =====================================
+   헤더
+===================================== */
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 30px;
+    color: #f9fafb;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 15px;
+    color: #9ca3af;
+}
+
+
+/* =====================================
+   공통 패널
+===================================== */
+
+.settings-panel,
+.visualization-panel {
+    background-color: #1e2531;
+    border: 1px solid #303a4a;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 22px;
+    color: #f3f4f6;
+}
+
+
+/* =====================================
+   행렬 설정
+===================================== */
+
+.input-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.input-group label {
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+.input-group input {
+    width: 75px;
+    padding: 10px;
+    background-color: #111827;
+    color: #f9fafb;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #3b82f6;
+}
+
+.input-group button {
+    padding: 11px 20px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.input-group button:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* =====================================
+   행렬 시각화
+===================================== */
+
+.visualization-panel {
+    min-height: 400px;
+}
+
+#gridContainer {
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    gap: 8px;
+    padding: 25px;
+    overflow-x: auto;
+}
+
+
+/* =====================================
+   개별 타일
+===================================== */
+
+.tile {
+    width: 65px;
+    height: 65px;
+
+    background-color: #303b4b;
+    border: 1px solid #475569;
+    border-radius: 7px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    font-size: 19px;
+    font-weight: bold;
+    color: #f9fafb;
+
+    transition:
+        background-color 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.tile-value {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.tile-label {
+    font-size: 10px;
+    font-weight: normal;
+    color: #dbeafe;
+}
+
+
+/* 시작 지점 */
+
+.tile.start {
+    background-color: #eb9525;
+    border: 2px solid #fabc60;
+    color: white;
+    z-index: 1;
+}
+
+
+/* 도착 지점 */
+
+.tile.end {
+    background-color: #16a34a;
+    border: 2px solid #4ade80;
+    color: white;
+    z-index: 1;
+}
+
+.tile.end .tile-label {
+    color: #dcfce7;
+}
+
+
+/* =====================================
+   범례
+===================================== */
+
+.legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-color {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+}
+
+.start-color {
+    background: #eb9525;
+}
+
+.end-color {
+    background: #16a34a;
+}
+
+.visited-color {
+    background: #3b82f6;
+}
+
+.path-color {
+    background: #ca8a04;
+}
+
+.current-color {
+    background: #ea580c;
+}
+
+
+/* =====================================
+   알고리즘 실행 버튼
+===================================== */
+
+.algorithm-controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+#solveBtn {
+    padding: 13px 35px;
+    background-color: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#solveBtn:hover {
+    background-color: #6d28d9;
+}
+
+#solveBtn:disabled {
+    background-color: #475569;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   애니메이션 제어 영역
+===================================== */
+
+.animation-controls {
+    margin-top: 20px;
+    padding: 18px;
+    background: #1e293b;
+    border: 1px solid #374151;
+    border-radius: 10px;
+}
+
+.animation-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.animation-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#playBtn {
+    background: #2563eb;
+}
+
+#pauseBtn {
+    background: #d97706;
+}
+
+#resetBtn {
+    background: #475569;
+}
+
+.animation-buttons button:hover {
+    filter: brightness(1.15);
+}
+
+
+/* 속도 조절 */
+
+.speed-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    color: #e2e8f0;
+}
+
+.speed-control input {
+    width: 180px;
+    cursor: pointer;
+}
+
+#speedValue {
+    min-width: 20px;
+    color: #60a5fa;
+    font-weight: bold;
+}
+
+
+/* 진행 상태 */
+
+.progress-info {
+    text-align: center;
+    margin-top: 15px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   타일 탐색 효과
+===================================== */
+
+/* 탐색 완료 */
+
+.tile.visited {
+    background-color: #2563eb;
+    border-color: #60a5fa;
+    animation: tileAppear 0.3s ease;
+}
+
+/* 현재 탐색 타일 */
+
+.tile.current {
+    background: #ea580c;
+    border: 3px solid #fdba74;
+    box-shadow: 0 0 15px rgba(234, 88, 12, 0.7);
+    transform: scale(1.08);
+    z-index: 2;
+}
+
+/* 최종 경로 */
+
+.tile.path {
+    background: #ca8a04;
+    border: 2px solid #fde047;
+    color: white;
+    box-shadow: 0 0 10px rgba(234, 179, 8, 0.3);
+}
+
+/* 택배 이동 표시 */
+
+.tile.moving {
+    outline: 3px solid white;
+    outline-offset: -5px;
+}
+
+/* 시작점과 도착점은 경로 표시 중에도 고유 색상 유지 */
+
+.tile.start.path {
+    background-color: #eb9525;
+    border-color: #fabc60;
+}
+
+.tile.end.path {
+    background-color: #16a34a;
+    border-color: #4ade80;
+}
+
+
+/* 타일 등장 효과 */
+
+@keyframes tileAppear {
+    from {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =====================================
+   반응형
+===================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .settings-panel,
+    .visualization-panel {
+        padding: 18px;
+    }
+
+    .tile {
+        width: 48px;
+        height: 48px;
+        font-size: 15px;
+    }
+
+    .tile-value {
+        font-size: 16px;
+    }
+
+    #gridContainer {
+        gap: 5px;
+        padding: 10px;
+    }
+
+}
+
+/* =====================================
+   분석 결과 디자인
+===================================== */
+
+#resultContainer {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: #111827;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    color: #d1d5db;
+    line-height: 1.8;
+}
+
+#resultContainer h3 {
+    color: #f9fafb;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.result-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.result-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.result-card span {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.result-card strong {
+    font-size: 27px;
+}
+
+.result-card .cost {
+    color: #4ade80;
+}
+
+.result-card .visited-count {
+    color: #60a5fa;
+}
+
+.result-path {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.result-path h4 {
+    color: #60a5fa;
+    margin-bottom: 10px;
+}
+
+.result-path p {
+    color: #f9fafb;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.result-footer {
+    margin-top: 15px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .result-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 알고리즘 작동 원리 */
+.workflow-section {
+    margin-top: 35px;
+    padding: 28px;
+    background: #1e2531;
+    border: 1px solid #303a4a;
+    border-radius: 12px;
+    color: #e2e8f0;
+}
+
+.workflow-section h2 {
+    color: #f1f5f9;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.workflow-description {
+    color: #a8b6ca;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.workflow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.workflow-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 19px 22px;
+    border-radius: 10px;
+    border: 1px solid;
+    text-align: center;
+}
+
+.workflow-card h3 {
+    font-size: 17px;
+    margin: 7px 0;
+    color: #f8fafc;
+}
+
+.workflow-card p {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #e2e8f0;
+}
+
+.workflow-card small {
+    font-size: 12px;
+    color: #c1ccdc;
+}
+
+.workflow-number {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    opacity: 0.85;
+}
+
+.workflow-arrow {
+    color: #a8bad3;
+    font-size: 23px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* 단계별 색상 */
+.workflow-blue {
+    background: #263e60;
+    border-color: #5279a9;
+}
+
+.workflow-blue .workflow-number {
+    color: #a9ceff;
+}
+
+.workflow-green {
+    background: #24483f;
+    border-color: #4b927c;
+}
+
+.workflow-green .workflow-number {
+    color: #9de5c9;
+}
+
+.workflow-orange {
+    background: #51402d;
+    border-color: #a98250;
+}
+
+.workflow-orange .workflow-number {
+    color: #f4c991;
+}
+
+.workflow-purple {
+    background: #40365a;
+    border-color: #8270b0;
+}
+
+.workflow-purple .workflow-number {
+    color: #c9b9ff;
+}
+
+/* 좌우 작업 공간 */
+.workspace-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.visual-column {
+    min-width: 0;
+}
+
+/* Python 코드 패널 */
+.code-panel {
+    min-width: 0;
+    background: #111827;
+    border: 1px solid #3b4a61;
+    border-radius: 10px;
+    overflow: hidden;
+    color: #e2e8f0;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 16px;
+    background: #263449;
+    border-bottom: 1px solid #3b4a61;
+    font-size: 13px;
+}
+
+.code-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: bold;
+}
+
+.code-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.code-dot.red {
+    background: #ff6b6b;
+}
+
+.code-dot.yellow {
+    background: #ffd166;
+}
+
+.code-dot.green {
+    background: #06d6a0;
+}
+
+#codeStatus {
+    color: #a8c7f0;
+    font-size: 12px;
+}
+
+.code-description {
+    padding: 12px 16px;
+    color: #aebdd1;
+    font-size: 12px;
+    background: #1b283b;
+    border-bottom: 1px solid #35445c;
+}
+
+.code-content {
+    margin: 0;
+    padding: 15px 0;
+    min-height: 570px;
+    max-height: 650px;
+    overflow: auto;
+    background: #111827;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.85;
+    tab-size: 4;
+}
+
+.code-content code {
+    display: block;
+    color: #dbeafe;
+}
+
+.code-line {
+    display: block;
+    padding: 0 12px;
+    white-space: pre;
+    transition: background 0.15s;
+}
+
+.line-number {
+    display: inline-block;
+    width: 28px;
+    margin-right: 12px;
+    color: #64748b;
+    text-align: right;
+    user-select: none;
+}
+
+.code-line.active {
+    background: #29466a;
+    border-left: 3px solid #60a5fa;
+    padding-left: 9px;
+    color: #ffffff;
+}
+
+.code-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 15px;
+    background: #263449;
+    border-top: 1px solid #3b4a61;
+    color: #b8c7db;
+    font-size: 11px;
+}
+
+/* 작은 화면에서는 세로 배치 */
+@media (max-width: 900px) {
+    .workspace-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .code-content {
+        min-height: 400px;
+        max-height: 500px;
+    }
+}
